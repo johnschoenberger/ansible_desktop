@@ -15,10 +15,10 @@
     group: john
 
 - name: set up sudo for john
-  copy: src=files/sudoer_john dest=/etc/sudoers.d/john owner=root group=root mode=0440
+  copy: src=users/sudoer_john dest=/etc/sudoers.d/john owner=root group=root mode=0440
 
 - name: copy custom .bashrc file
-  copy: src=files/bashrc dest=/home/john/.bashrc owner=john group=john
+  copy: src=users/bashrc dest=/home/john/.bashrc owner=john group=john
 
 - name: add ansible group
   ansible.builtin.group:
@@ -38,4 +38,4 @@
     recurse: yes
     
 - name: set up sudo for ansible
-  copy: src=files/sudoer_velociraptor dest=/etc/sudoers.d/velociraptor owner=root group=root mode=0440
+  copy: src=users/sudoer_velociraptor dest=/etc/sudoers.d/velociraptor owner=root group=root mode=0440
