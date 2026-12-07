@@ -2,7 +2,11 @@
 - name: apt_update
   apt: update_cache=yes
 
+#- name: restart_sshd
+#  service:
+#    name: "{{ openssh_service }}"
+#    state: restarted
 - name: restart_sshd
-  service:
-    name: "{{ openssh_service }}"
+  ansible.builtin.service:
+    name: sshd
     state: restarted
