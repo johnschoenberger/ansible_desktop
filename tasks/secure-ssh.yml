@@ -1,3 +1,12 @@
+- name: Get OpenSSH version output
+  ansible.builtin.command: ssh -V
+  register: ssh_version_raw
+  changed_when: false
+
+- name: Extract OpenSSH version number
+  ansible.builtin.set_fact:
+     openssh_version: "{{ ssh_version_raw.stderr | regex_search('OpenSSH_([0-9]+\\.[0-9]+)', '\\1') | first }}"
+
 - name: "Deploy custom sshd configuration file"
   ansible.builtin.template:
      src: templates/custom_sshd.conf.j2
