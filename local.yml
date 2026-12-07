@@ -65,18 +65,3 @@
       purge: yes
     when: ansible_facts['distribution'] in ["Debian", "Pop!_OS", "Ubuntu"]
 
-
-
-#  tasks:
-#    - name: Setup users
-#      ansible.builtin.import_tasks: tasks/users.yml
-#    - name: Setup cron
-#      ansible.builtin.import_tasks: tasks/cron.yml
-#    - name: Setup package
-#      ansible.builtin.import_tasks: tasks/packages.yml
-#    - name: Setup apt keys
-#      ansible.builtin.import_tasks: tasks/aptkey.yml
-    #- name: Setup gnome
-    #  ansible.builtin.import_tasks: tasks/gnome.yml
-#    - name: Secure ssh ciphers
-#      ansible.builtin.import_tasks: tasks/secure-ssh.yml
