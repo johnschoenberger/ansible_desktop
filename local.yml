@@ -27,16 +27,54 @@
       changed_when: False
       when: ansible_facts['os_family'] in ["Debian", "Ubuntu"]
 
+# run roles
+- hosts: localhost
+  tags: base
+  become: true
+  roles:
+    - base
+
+#- hosts: workstation
+#  tags: workstation
+#  become: true
+#  roles:
+#    - workstation
+
+#- hosts: server
+#  tags: server
+#  become: true
+#  roles:
+#    - server
+
+# end of run cleanup and reporting
+- hosts: localhost
+  become: true
   tasks:
-    - name: Setup users
-      ansible.builtin.import_tasks: tasks/users.yml
-    - name: Setup cron
-      ansible.builtin.import_tasks: tasks/cron.yml
-    - name: Setup package
-      ansible.builtin.import_tasks: tasks/packages.yml
-    - name: Setup apt keys
-      ansible.builtin.import_tasks: tasks/aptkey.yml
+  - name: cleanup package cache (debian and ubuntu)
+    tags: always
+    apt:
+      autoclean: yes
+    changed_when: false
+    when: ansible_distribution in ["Debian", "Pop!_OS", "Ubuntu"]
+
+  - name: autoremove orphan packages (debian and ubuntu)
+    tags: always
+    apt:
+      autoremove: yes
+      purge: yes
+    when: ansible_distribution in ["Debian", "Pop!_OS", "Ubuntu"]
+
+
+#  tasks:
+#    - name: Setup users
+#      ansible.builtin.import_tasks: tasks/users.yml
+#    - name: Setup cron
+#      ansible.builtin.import_tasks: tasks/cron.yml
+#    - name: Setup package
+#      ansible.builtin.import_tasks: tasks/packages.yml
+#    - name: Setup apt keys
+#      ansible.builtin.import_tasks: tasks/aptkey.yml
     #- name: Setup gnome
     #  ansible.builtin.import_tasks: tasks/gnome.yml
-    - name: Secure ssh ciphers
-      ansible.builtin.import_tasks: tasks/secure-ssh.yml
+#    - name: Secure ssh ciphers
+#      ansible.builtin.import_tasks: tasks/secure-ssh.yml
