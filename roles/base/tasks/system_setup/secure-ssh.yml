@@ -26,7 +26,11 @@
     ssh_hardening: >-
       {{
         ssh_hardening | default({}) | combine({
-          item.key: (ssh_candidates[item.key] | intersect(ssh_caps[item.kind] | default([], true))) | join(',')
+          item.key: (
+            ssh_candidates[item.key] 
+            | select('in', ssh_caps[item.kind] | default([], true))
+            | join(',')
+          )
         })
       }}
   loop:
