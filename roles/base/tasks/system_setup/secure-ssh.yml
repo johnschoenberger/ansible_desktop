@@ -24,10 +24,10 @@
 - name: "Filter candidate algorithms by actual support (priority order preserved)"
   ansible.builtin.set_fact:
     ssh_hardening: >-
-      {{ 
-        ssh_hardening | default({}) | combine({ 
-          item.key:  (ssh_candidates[item.value] | intersect(ssh_caps[item.kind] | default([], true)) | join(',') 
-        }) 
+      {{
+        ssh_hardening | default({}) | combine({
+          item.key: (ssh_candidates[item.key] | intersect(ssh_caps[item.kind] | default([], true))) | join(',')
+        })
       }}
   loop:
     - { key: ciphers,  kind: cipher }
