@@ -1,0 +1,12 @@
+john_passwd: password-hash-goes-here
+swappiness_value: 5
+
+chrony_ntp_pools:
+  - "0.pool.ntp.org iburst"
+  - "1.pool.ntp.org iburst"
+  - "2.pool.ntp.org iburst"
+  - "3.pool.ntp.org iburst"
+
+chrony_ntp_servers: [192.168.1.9 iburst]
+chrony_makestep_threshold: 1.0
+chrony_makestep_limit: 3

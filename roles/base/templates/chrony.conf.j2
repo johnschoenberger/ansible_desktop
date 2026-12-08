@@ -1,0 +1,26 @@
+# Managed by Ansible -- begin
+
+{% for pool in chrony_ntp_pools %}
+pool {{ pool }}
+{% endfor %}
+
+{% for server in chrony_ntp_servers %}
+server {{ server }}
+{% endfor %}
+
+
+# Record the rate at which the system clock gains/loses time
+driftfile {{ chrony_drift_file }}
+
+# Allow the system clock to be stepped in the first three updates
+# if its offset is larger than 1 second
+#makestep 1.0 3
+makestep {{ chrony_makestep_threshold }} {{ chrony_makestep_limit }}
+
+# Enable kernel synchronization of the real-time clock (RTC)
+rtcsync
+
+# Specify directory for log files
+logdir /var/log/chrony
+
+# Managed by Ansible -- end

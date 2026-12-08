@@ -1,0 +1,32 @@
+- name: Set OS-specific variables
+  ansible.builtin.set_fact:
+    chrony_service_name: "{{ 'chrony' if ansible_os_family == 'Debian' else 'chronyd' }}"
+    chrony_config_path: "{{ '/etc/chrony/chrony.conf' if ansible_os_family == 'Debian' else '/etc/chrony.conf' }}"
+    chrony_drift_file: "{{ '/var/lib/chrony/chrony.drift' if ansible_os_family == 'Debian' else '/var/lib/chrony/drift' }}"
+
+- name: Disable systemd-timesyncd if present
+  ansible.builtin.systemd:
+    name: systemd-timesyncd
+    state: stopped
+    enabled: false
+  failed_when: false
+
+- name: Install chrony package
+  ansible.builtin.package:
+    name: chrony
+    state: present
+
+- name: Deploy chrony client configuration
+  ansible.builtin.template:
+    src: templates/chrony.conf.j2
+    dest: "{{ chrony_config_path }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart_chrony
+
+- name: Ensure chrony service is started and enabled
+  ansible.builtin.systemd:
+    name: "{{ chrony_service_name }}"
+    state: started
+    enabled: true

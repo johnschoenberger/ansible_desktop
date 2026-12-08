@@ -6,3 +6,9 @@
   service:
     name: "{{ openssh_service }}"
     state: restarted
+
+- name: restart_chrony
+  ansible.builtin.systemd:
+    name: "{{ chrony_service_name }}"
+    state: restarted
+
